@@ -79,22 +79,6 @@ function orgJsonLd(locale: "ar" | "en") {
         ...(site.email ? { email: site.email } : {}),
       },
     ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: getDict(locale).packages.title,
-      itemListElement: getDict(locale).packages.tiers.map((t) => ({
-        "@type": "Offer",
-        name: t.name,
-        description: t.desc,
-        priceSpecification: {
-          "@type": "PriceSpecification",
-          minPrice: Number(t.price.replace(/[^0-9]/g, "")),
-          priceCurrency: "SAR",
-          valueAddedTaxIncluded: false,
-        },
-        itemOffered: { "@type": "Service", name: `Odoo implementation — ${t.name}` },
-      })),
-    },
     address: {
       "@type": "PostalAddress",
       streetAddress: "King Abdulaziz University 104, Building 3170",

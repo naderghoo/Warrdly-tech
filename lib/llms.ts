@@ -27,6 +27,7 @@ const PAGES: { path: string; ar: [string, string]; en: [string, string] }[] = [
 const md = (b: Block, locale: Locale): string => {
   switch (b.type) {
     case "h2": return `### ${b.text}`;
+    case "h3": return `#### ${b.text}`;
     case "p": return b.text;
     case "note": return `> ${b.text}`;
     case "ul": return b.items.map((i) => `- ${i}`).join("\n");
