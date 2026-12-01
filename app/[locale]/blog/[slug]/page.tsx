@@ -10,7 +10,8 @@ import { isLocale, locales } from "@/content/i18n";
 import { site } from "@/content/site";
 import { pageMeta } from "@/lib/seo";
 import { defaultAuthor } from "@/content/authors";
-import { ORG_ID } from "@/lib/schema";
+import { faqLd, ld, ORG_ID } from "@/lib/schema";
+import { geoUi, getPostGeo } from "@/content/geo";
 
 type Params = Promise<{ locale: string; slug: string }>;
 
@@ -133,6 +134,10 @@ export default async function BlogPost({ params }: { params: Params }) {
   }).format(new Date(post.date));
 
   const author = defaultAuthor;
+  const geo = getPostGeo(slug, locale);
+  const gUi = geoUi[locale];
+  const fmt = (d: string) =>
+    new Intl.DateTimeFormat(locale === "ar" ? "ar-SA-u-ca-gregory-nu-latn" : "en-GB", { year: "numeric", month: "long", day: "numeric" }).format(new Date(d));
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -146,6 +151,11 @@ export default async function BlogPost({ params }: { params: Params }) {
     // The site shows the author by role only, so the article is credited to the company
     author: { "@type": "Organization", "@id": ORG_ID, name: locale === "ar" ? "وردلي تيكنولوجيز" : "Warrdly Technologies", url: `${site.url}/${locale}` },
     publisher: { "@id": ORG_ID },
+    articleSection: c.category,
+    isPartOf: { "@type": "Blog", "@id": `${site.url}/${locale}/blog#blog`, url: `${site.url}/${locale}/blog` },
+    about: { "@type": "SoftwareApplication", name: "Odoo", applicationCategory: "BusinessApplication" },
+    // Lets voice/AI assistants pick the answer-first summary and headline
+    speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", "[data-takeaways]"] },
   };
 
   return (
@@ -162,6 +172,14 @@ export default async function BlogPost({ params }: { params: Params }) {
             <div className="flex flex-wrap items-center gap-3 text-sm text-muted-2">
               <span className="rounded-full bg-white px-3 py-1 font-semibold text-plum-dark">{c.category}</span>
               <time dateTime={post.date}>{date}</time>
+              {post.updated && post.updated !== post.date && (
+                <>
+                  <span>·</span>
+                  <span>
+                    {gUi.updated}: <time dateTime={post.updated}>{fmt(post.updated)}</time>
+                  </span>
+                </>
+              )}
               <span>·</span>
               <span>
                 {c.readMinutes} {ui.minutes}
@@ -178,9 +196,34 @@ export default async function BlogPost({ params }: { params: Params }) {
 
         <div className="bg-transparent">
           <Container className="flex max-w-[860px] flex-col gap-5 py-14">
+            {geo && (
+              <aside data-takeaways aria-labelledby="takeaways-title" className="flex flex-col gap-3 rounded-2xl border border-plum/15 bg-white/80 p-6">
+                <h2 id="takeaways-title" className="text-lg font-bold text-plum-dark">{gUi.takeaways}</h2>
+                <ul className="flex flex-col gap-2.5">
+                  {geo.takeaways.map((t) => (
+                    <li key={t} className="flex gap-3 text-[16px] leading-[1.8] text-ink">
+                      <Icon name="check" size={18} className="mt-1.5 flex-none text-plum" />
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </aside>
+            )}
             {c.body.map((b, i) => (
               <Render key={i} block={b} locale={locale} />
             ))}
+            {geo && geo.faq.length > 0 && (
+              <section aria-labelledby="post-faq" className="flex flex-col gap-3 pt-6">
+                <script type="application/ld+json" dangerouslySetInnerHTML={ld(faqLd(geo.faq))} />
+                <h2 id="post-faq" className="text-2xl font-bold leading-snug sm:text-[28px]">{gUi.faq}</h2>
+                {geo.faq.map((f) => (
+                  <details key={f.q} className="group rounded-2xl border border-line bg-white/70 p-5 open:bg-white">
+                    <summary className="cursor-pointer list-none text-[17px] font-semibold text-ink marker:hidden">{f.q}</summary>
+                    <p className="pt-3 text-[16px] leading-[1.9] text-[#3E3242]">{f.a}</p>
+                  </details>
+                ))}
+              </section>
+            )}
             <Link
               href={`/${locale}${post.related.href}`}
               className="mt-4 flex items-center justify-between gap-4 rounded-2xl glass-tint border-s-4 !border-s-plum p-6 hover:shadow-sm"

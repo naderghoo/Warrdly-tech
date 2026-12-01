@@ -56,8 +56,45 @@ function orgJsonLd(locale: "ar" | "en") {
     image: `${site.url}/og.png`,
     vatID: site.company.vatNumber,
     description: getDict(locale).meta.description,
-    areaServed: { "@type": "Country", name: "Saudi Arabia" },
-    knowsAbout: ["Odoo", "ERP", "ZATCA e-invoicing", "Distribution", "Wholesale", "Retail"],
+    knowsAbout: [
+      "Odoo", "Odoo ERP implementation", "Odoo upgrade", "Odoo support", "Odoo Online", "Odoo.sh",
+      "ERP", "ZATCA e-invoicing", "Fatoora integration", "Saudi VAT",
+      "Amazon integration", "noon integration", "Salla integration", "Trendyol integration",
+      "Distribution", "Wholesale", "Retail", "Beauty and cosmetics", "Import",
+      "أودو", "تطبيق Odoo", "الفوترة الإلكترونية", "منصة فاتورة",
+    ],
+    slogan: getDict(locale).footer.about,
+    areaServed: [
+      { "@type": "Country", name: "Saudi Arabia" },
+      ...["Jeddah", "Riyadh", "Dammam", "Makkah", "Madinah"].map((name) => ({ "@type": "City", name })),
+    ],
+    availableLanguage: ["ar", "en"],
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        areaServed: "SA",
+        availableLanguage: ["Arabic", "English"],
+        ...(site.whatsapp ? { telephone: `+${site.whatsapp}` } : {}),
+        ...(site.email ? { email: site.email } : {}),
+      },
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: getDict(locale).packages.title,
+      itemListElement: getDict(locale).packages.tiers.map((t) => ({
+        "@type": "Offer",
+        name: t.name,
+        description: t.desc,
+        priceSpecification: {
+          "@type": "PriceSpecification",
+          minPrice: Number(t.price.replace(/[^0-9]/g, "")),
+          priceCurrency: "SAR",
+          valueAddedTaxIncluded: false,
+        },
+        itemOffered: { "@type": "Service", name: `Odoo implementation — ${t.name}` },
+      })),
+    },
     address: {
       "@type": "PostalAddress",
       streetAddress: "King Abdulaziz University 104, Building 3170",
@@ -95,6 +132,19 @@ function orgJsonLd(locale: "ar" | "en") {
   };
 }
 
+function websiteJsonLd(locale: "ar" | "en") {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${site.url}/#website`,
+    url: site.url,
+    name: locale === "ar" ? "وردلي تيكنولوجيز" : "Warrdly Technologies",
+    alternateName: ["Warrdly Technologies", "وردلي تيكنولوجيز", "Warrdly Tech"],
+    inLanguage: ["ar", "en"],
+    publisher: { "@id": `${site.url}/#organization` },
+  };
+}
+
 export default async function LocaleLayout({
   children,
   params,
@@ -124,7 +174,7 @@ export default async function LocaleLayout({
         <div className="mesh" aria-hidden="true" />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd(locale)) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify([orgJsonLd(locale), websiteJsonLd(locale)]).replace(/</g, "\\u003c") }}
         />
         <Header dict={dict} locale={locale} />
         <main id="main" tabIndex={-1} className="outline-none">

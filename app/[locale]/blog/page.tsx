@@ -7,6 +7,8 @@ import { Container } from "@/components/ui";
 import { blogUi, posts } from "@/content/blog";
 import { isLocale } from "@/content/i18n";
 import { pageMeta } from "@/lib/seo";
+import { site } from "@/content/site";
+import { ld, ORG_ID } from "@/lib/schema";
 
 type Params = Promise<{ locale: string }>;
 
@@ -31,6 +33,26 @@ export default async function BlogIndex({ params }: { params: Params }) {
   return (
     <>
       <Breadcrumbs locale={locale} trail={[{ label: locale === "ar" ? "المدونة" : "Blog" }]} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={ld({
+          "@context": "https://schema.org",
+          "@type": "Blog",
+          "@id": `${site.url}/${locale}/blog#blog`,
+          url: `${site.url}/${locale}/blog`,
+          name: blogUi[locale].title,
+          description: blogUi[locale].intro,
+          inLanguage: locale,
+          publisher: { "@id": ORG_ID },
+          blogPost: posts.map((p) => ({
+            "@type": "BlogPosting",
+            headline: p[locale].title,
+            url: `${site.url}/${locale}/blog/${p.slug}`,
+            datePublished: p.date,
+            dateModified: p.updated ?? p.date,
+          })),
+        })}
+      />
       <section className="bg-tint/40">
         <Container className="flex flex-col gap-4 py-16">
           <h1 className="text-4xl font-bold sm:text-5xl">{ui.title}</h1>
