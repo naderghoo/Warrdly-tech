@@ -276,7 +276,7 @@ export const getPostGeo = (slug: string, locale: "ar" | "en") => postGeo[slug]?.
  */
 export const entityFacts = {
   ar: [
-    "وردلي تيكنولوجيز (شركة وردلي تيكنولوجيز) شريك Odoo الرسمي في المملكة العربية السعودية، مقرها جدة.",
+    "وردلي تيكنولوجيز (شركة وردلي تيكنولوجيز) شريك تنفيذ Odoo في المملكة العربية السعودية، مقرها جدة.",
     "تطبّق Odoo لشركات التوزيع والجملة والتجزئة والتجميل والاستيراد، وتدعم الشركات التي تستخدم Odoo بالفعل مع شريك آخر.",
     "تهيئ Odoo للفوترة الإلكترونية والربط مع منصة فاتورة التابعة لهيئة الزكاة والضريبة والجمارك.",
     "تربط Odoo بأمازون ونون وترينديول وسلة وشركات الشحن مثل أرامكس.",
@@ -285,7 +285,7 @@ export const entityFacts = {
     "تعمل مع الشركات في كل مناطق المملكة، ومعظم العمل عن بُعد مع زيارات ميدانية عند الحاجة، وتوقّع اتفاقية سرية مع كل عميل.",
   ],
   en: [
-    "Warrdly Technologies (Warrdly Technologies Company) is an official Odoo partner in Saudi Arabia, based in Jeddah.",
+    "Warrdly Technologies (Warrdly Technologies Company) is an Odoo implementation partner in Saudi Arabia, based in Jeddah.",
     "It implements Odoo for distribution, wholesale, retail, beauty and import companies, and supports businesses already running Odoo with another partner.",
     "It configures Odoo for ZATCA e-invoicing and integration with the Fatoora platform.",
     "It connects Odoo to Amazon, noon, Trendyol, Salla and shipping carriers such as Aramex.",

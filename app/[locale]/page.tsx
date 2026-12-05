@@ -238,6 +238,43 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </Container>
       </section>
 
+      {/* 6b ── Case study (anonymised) */}
+      <section id="case-study" className="scroll-mt-24 border-b border-line bg-white">
+        <Container className="flex flex-col gap-10 py-20 sm:py-24">
+          <div className="flex flex-col gap-3">
+            <SectionHead eyebrow={h.story.eyebrow} title={h.story.title} />
+            <p className="text-[14px] text-muted-2">{h.story.note}</p>
+          </div>
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+            <div className="flex flex-col gap-3 rounded-xl border border-line p-6 sm:p-7">
+              <h3 className="text-lg font-bold text-ink">{h.story.challengeTitle}</h3>
+              <p className="text-[15px] leading-[1.9] text-muted">{h.story.challenge}</p>
+            </div>
+            <div className="flex flex-col gap-3 rounded-xl border border-line p-6 sm:p-7">
+              <h3 className="text-lg font-bold text-ink">{h.story.solutionTitle}</h3>
+              <ul className="flex flex-col gap-2.5">
+                {h.story.solution.map((s) => (
+                  <li key={s} className="flex gap-2.5 text-[15px] leading-relaxed text-muted">
+                    <Icon name="check" size={18} stroke={2} className="mt-1 flex-none text-plum" />
+                    <span>{s}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="bg-sheen flex flex-col gap-3 rounded-xl p-6 text-white sm:p-7">
+              <h3 className="text-lg font-bold">{h.story.resultTitle}</h3>
+              <p className="text-[16px] leading-[1.9]">{h.story.result}</p>
+              <div className="mt-auto pt-2">
+                <Link href={`${base}/contact`} className="inline-flex items-center gap-2 font-semibold underline decoration-white/40 underline-offset-4 hover:decoration-white">
+                  {h.story.cta}
+                  <Icon name="arrow" size={16} className="flex-none rtl:-scale-x-100" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
       {/* 7 ── Trust & confidentiality + how we work */}
       <section id="trust" className="scroll-mt-24 bg-transparent">
         <Container className="flex flex-col gap-12 py-20 sm:py-24">
@@ -367,11 +404,17 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   </div>
                   <span className="flex flex-none items-baseline gap-1.5 whitespace-nowrap">
                     {a.unit === "from" && <span className="text-[13px] text-muted-2">{d.packages.from}</span>}
-                    <span className="text-[22px] font-bold tabular-nums text-plum-dark">{a.price}</span>
-                    <span className="text-[14px] font-semibold text-muted">
-                      {d.packages.currency}
-                      {a.unit === "month" ? ` ${d.packages.perMonth}` : a.unit === "hour" ? ` ${d.packages.perHour}` : ""}
-                    </span>
+                    {a.unit === "quote" ? (
+                      <span className="text-[16px] font-bold text-plum-dark">{a.price}</span>
+                    ) : (
+                      <>
+                        <span className="text-[22px] font-bold tabular-nums text-plum-dark">{a.price}</span>
+                        <span className="text-[14px] font-semibold text-muted">
+                          {d.packages.currency}
+                          {a.unit === "month" ? ` ${d.packages.perMonth}` : a.unit === "hour" ? ` ${d.packages.perHour}` : ""}
+                        </span>
+                      </>
+                    )}
                   </span>
                 </li>
               ))}

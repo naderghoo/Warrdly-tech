@@ -2,9 +2,9 @@ import type { Dict } from "./ar";
 
 export const en: Dict = {
   meta: {
-    title: "Warrdly Technologies | Official Odoo Partner in Saudi Arabia",
+    title: "Warrdly Technologies | Odoo Implementation Partner in Saudi Arabia",
     description:
-      "Official Odoo Partner in Saudi Arabia. We implement Odoo for distribution, wholesale, retail and beauty companies, fully compliant with ZATCA e-invoicing (Fatoora).",
+      "Odoo Implementation Partner in Saudi Arabia. We implement Odoo for distribution, wholesale, retail and beauty companies, fully compliant with ZATCA e-invoicing (Fatoora).",
   },
   brand: { name: "Warrdly Technologies", sub: "وردلي تيكنولوجيز" },
   nav: {
@@ -22,12 +22,12 @@ export const en: Dict = {
     allSolutions: "All solutions",
     skip: "Skip to content",
   },
-  announcement: "Official Odoo Partner in Saudi Arabia",
+  announcement: "Odoo Implementation Partner in Saudi Arabia",
   announcementCta: "Book your free consultation",
   portal: "Client portal",
   notFound: { title: "Page not found", text: "The link may have changed or the page was removed.", home: "Back to home" },
   hero: {
-    badge: "Official Odoo Partner",
+    badge: "Odoo Implementation Partner",
     title1: "We implement Odoo",
     title2: "with expertise that delivers",
     subtitle:
@@ -171,7 +171,7 @@ export const en: Dict = {
     title: "The full journey, from idea to go-live",
     link: "Discuss your project",
     items: [
-      { icon: "gear", title: "Implementation", text: "Process analysis and configuration of sales, purchasing, inventory and accounting." },
+      { icon: "gear", title: "Implementation", text: "Process analysis and configuration of sales, purchasing, inventory, accounting, and HR and payroll." },
       { icon: "code", title: "Customization", text: "Reports, printed forms and workflows tailored to how you work." },
       { icon: "swap", title: "Migration", text: "Move items, customers and balances from local systems or Excel files." },
       { icon: "cap", title: "Training", text: "Hands-on training in Arabic for every department, with illustrated guides." },
@@ -287,6 +287,7 @@ export const en: Dict = {
     addons: [
       { name: "Full audit of an existing Odoo system", desc: "A written report and a fix plan ranked by impact. Credited if you fix with us within 30 days.", price: "3,500", unit: "" },
       { name: "Marketplace integration", desc: "Salla, Amazon, noon or others, per platform.", price: "4,500", unit: "from" },
+      { name: "HR & payroll", desc: "Employee records and contracts, attendance and time off, and payroll with the Saudi localization: GOSI by nationality, WPS file, end-of-service provision, and payroll entries in accounting. Add it to any package.", price: "By headcount", unit: "quote" },
       { name: "Basic monthly support", desc: "8 hours a month, reply within one business day.", price: "2,900", unit: "month" },
       { name: "Advanced monthly support", desc: "20 hours a month, reply within 4 business hours, unused hours roll over one month, quarterly system review.", price: "5,900", unit: "month" },
       { name: "Extra hour", desc: "For development, configuration or training outside the package.", price: "350", unit: "hour" },
@@ -322,8 +323,8 @@ export const en: Dict = {
     required: "Please fill in your name and mobile number.",
   },
   footer: {
-    about: "Official Odoo Partner in Saudi Arabia, and your technology partner for digital transformation.",
-    partnerBadge: "Official Odoo Partner",
+    about: "Odoo Implementation Partner in Saudi Arabia, and your technology partner for digital transformation.",
+    partnerBadge: "Odoo Implementation Partner",
     solutions: "Solutions",
     company: "Company",
     links: "Links",
@@ -380,7 +381,7 @@ export const en: Dict = {
   },
   contactPage: {
     metaTitle: "Book a free Odoo consultation",
-    metaDesc: "Contact Warrdly Technologies, the official Odoo partner in Jeddah. Book a free 30-minute consultation and an expert will reply within one business day.",
+    metaDesc: "Contact Warrdly Technologies, an Odoo implementation partner in Jeddah. Book a free 30-minute consultation and an expert will reply within one business day.",
     title: "Contact us",
     intro: "Fill in the form and one of our experts will contact you within one business day.",
   },

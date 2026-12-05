@@ -116,7 +116,7 @@ async function sendConfirmation(lead: Lead) {
         "All information you share with us is treated as confidential, and we are happy to sign a non-disclosure agreement before any detailed discussion.",
         wa ? `For anything urgent, reach us on WhatsApp: ${waDisplay}` : "",
         "Kind regards,",
-        "Warrdly Technologies — Official Odoo Partner in Saudi Arabia",
+        "Warrdly Technologies — Odoo Implementation Partner in Saudi Arabia",
       ]
     : [
         `الأستاذ/ة ${first}، تحية طيبة،`,
@@ -124,7 +124,7 @@ async function sendConfirmation(lead: Lead) {
         "نتعامل مع كل المعلومات التي تشاركها معنا بسرية، ويسعدنا توقيع اتفاقية عدم إفصاح قبل أي نقاش تفصيلي.",
         wa ? `للاستفسارات العاجلة تواصل معنا عبر واتساب: ${waDisplay}` : "",
         "مع خالص التحية،",
-        "وردلي تيكنولوجيز — شريك Odoo الرسمي في المملكة العربية السعودية",
+        "وردلي تيكنولوجيز — شريك تنفيذ Odoo في المملكة العربية السعودية",
       ];
   const body = lines.filter(Boolean);
   const dir = en ? "ltr" : "rtl";

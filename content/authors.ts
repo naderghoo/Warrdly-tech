@@ -13,7 +13,7 @@ export const authors: Author[] = [
       name: "المدير العام",
       role: "وردلي تيكنولوجيز",
       bio: [
-        "المدير العام لوردلي تيكنولوجيز، شريك Odoo الرسمي في المملكة العربية السعودية.",
+        "المدير العام لوردلي تيكنولوجيز، شريك تنفيذ Odoo في المملكة العربية السعودية.",
         "يجمع بين خلفية في تقنية المعلومات وخبرة عملية في إدارة شركات التوزيع والجملة في السعودية، ويكتب عن Odoo والامتثال والتحول الرقمي من واقع التشغيل اليومي.",
       ],
       expertise: ["تطبيق Odoo", "التوزيع والجملة", "الفوترة الإلكترونية", "التجارة الإلكترونية B2B"],
@@ -22,7 +22,7 @@ export const authors: Author[] = [
       name: "General Manager",
       role: "Warrdly Technologies",
       bio: [
-        "General Manager of Warrdly Technologies, an official Odoo partner in Saudi Arabia.",
+        "General Manager of Warrdly Technologies, an Odoo implementation partner in Saudi Arabia.",
         "Combines an IT background with hands-on experience running distribution and wholesale companies in Saudi Arabia, and writes about Odoo, compliance and digital transformation from day-to-day operations.",
       ],
       expertise: ["Odoo implementation", "Distribution & wholesale", "E-invoicing", "B2B e-commerce"],

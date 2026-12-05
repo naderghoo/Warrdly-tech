@@ -47,7 +47,7 @@ h1{font-size:${title.length > 60 ? 50 : title.length > 38 ? 58 : 66}px;font-weig
 </style></head><body><div class="c1"></div><div class="c2"></div><div class="wrap">
 <div class="brand"><img src="${logo}"><div><b>${BRAND[locale]}</b><small>WARRDLY TECHNOLOGIES</small></div></div>
 <div>${kicker ? `<div class="kicker">${esc(kicker)}</div>` : ""}<h1>${esc(title)}</h1></div>
-<div class="foot"><span class="pill gold">Official Odoo Partner</span><span class="pill line">${TAG[locale]}</span><span class="url">tech.warrdly.com</span></div>
+<div class="foot"><span class="pill gold">Odoo Implementation Partner</span><span class="pill line">${TAG[locale]}</span><span class="url">tech.warrdly.com</span></div>
 </div></body></html>`;
 }
 
