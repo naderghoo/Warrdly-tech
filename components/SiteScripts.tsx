@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { site } from "@/content/site";
 
 type Fn = (...args: unknown[]) => void;
 type Win = Window & {
@@ -9,14 +10,15 @@ type Win = Window & {
   fbq?: Fn;
   ttq?: { track: Fn };
   snaptr?: Fn;
+  lintrk?: Fn;
 };
 
 /** Standard event names per ad platform for our conversion events. */
-const AD_EVENTS: Record<string, { meta: string; tiktok: string; snap: string }> = {
-  lead_submit: { meta: "Lead", tiktok: "SubmitForm", snap: "SIGN_UP" },
-  whatsapp_click: { meta: "Contact", tiktok: "Contact", snap: "CUSTOM_EVENT_1" },
-  call_click: { meta: "Contact", tiktok: "Contact", snap: "CUSTOM_EVENT_2" },
-  email_click: { meta: "Contact", tiktok: "Contact", snap: "CUSTOM_EVENT_3" },
+const AD_EVENTS: Record<string, { meta: string; tiktok: string; snap: string; linkedin?: "lead" | "contact" }> = {
+  lead_submit: { meta: "Lead", tiktok: "SubmitForm", snap: "SIGN_UP", linkedin: "lead" },
+  whatsapp_click: { meta: "Contact", tiktok: "Contact", snap: "CUSTOM_EVENT_1", linkedin: "contact" },
+  call_click: { meta: "Contact", tiktok: "Contact", snap: "CUSTOM_EVENT_2", linkedin: "contact" },
+  email_click: { meta: "Contact", tiktok: "Contact", snap: "CUSTOM_EVENT_3", linkedin: "contact" },
 };
 
 /** Send a conversion event to whichever analytics / ad tools are loaded. */
@@ -36,6 +38,8 @@ export function track(name: string) {
     safe(() => w.fbq?.("track", ad.meta, { content_name: name }));
     safe(() => w.ttq?.track(ad.tiktok, { content_name: name }));
     safe(() => w.snaptr?.("track", ad.snap));
+    const liId = ad.linkedin ? site.pixels.linkedinConversions[ad.linkedin] : undefined;
+    if (liId) safe(() => w.lintrk?.("track", { conversion_id: liId }));
   }
 }
 

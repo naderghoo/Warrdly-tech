@@ -29,6 +29,8 @@ export const site = {
     tiktok: "DCALOFBC77U7K0UGCDJ0" as string, // TikTok pixel "Warrdly Websites" (shared with warrdly.com)
     snap: "5793817a-897b-49f5-aa74-7ce68b800a3a" as string, // Snap pixel (shared with warrdly.com)
     linkedin: "11485241" as string, // LinkedIn Insight Tag partner ID (ad account 562501478)
+    /** LinkedIn event-specific conversion IDs (Campaign Manager → Conversion tracking) */
+    linkedinConversions: { lead: 33264761, contact: 33264769 } as { lead?: number; contact?: number },
     googleAds: "" as string, // e.g. AW-123456789
   },
 
