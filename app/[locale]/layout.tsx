@@ -50,6 +50,13 @@ function orgJsonLd(locale: "ar" | "en") {
     "@id": `${site.url}/#organization`,
     name: locale === "ar" ? "وردلي تيكنولوجيز" : "Warrdly Technologies",
     legalName: site.company.legalNameEn,
+    // Warrdly (warrdly.com, the B2B wholesale marketplace) is the parent brand; the tech arm is this site
+    parentOrganization: {
+      "@type": "Organization",
+      "@id": `${site.marketplaceUrl}/#organization`,
+      name: locale === "ar" ? "وردلي" : "Warrdly",
+      url: site.marketplaceUrl,
+    },
     alternateName: [site.company.legalNameAr, "Warrdly Technologies"],
     url: `${site.url}/${locale}`,
     logo: `${site.url}/logo.png`,
