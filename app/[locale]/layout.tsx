@@ -8,6 +8,7 @@ import { Header } from "@/components/Header";
 import { Reveal } from "@/components/Reveal";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { SiteScripts } from "@/components/SiteScripts";
+import { AdPixels } from "@/components/AdPixels";
 import { dirOf, getDict, isLocale, locales } from "@/content/i18n";
 import { site } from "@/content/site";
 import Script from "next/script";
@@ -182,6 +183,7 @@ export default async function LocaleLayout({
         <WhatsAppFloat label={dict.contact.whatsapp} />
         <Reveal />
         <SiteScripts livechat={site.odooLivechat.url ? site.odooLivechat : undefined} />
+        <AdPixels />
         {site.ga4Id && (
           <>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${site.ga4Id}`} strategy="lazyOnload" />

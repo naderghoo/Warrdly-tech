@@ -2,19 +2,40 @@
 
 import { useEffect } from "react";
 
+type Fn = (...args: unknown[]) => void;
 type Win = Window & {
-  clarity?: (...args: unknown[]) => void;
-  gtag?: (...args: unknown[]) => void;
+  clarity?: Fn;
+  gtag?: Fn;
+  fbq?: Fn;
+  ttq?: { track: Fn };
+  snaptr?: Fn;
 };
 
-/** Send a conversion event to whichever analytics tools are loaded (Clarity, GA4). */
+/** Standard event names per ad platform for our conversion events. */
+const AD_EVENTS: Record<string, { meta: string; tiktok: string; snap: string }> = {
+  lead_submit: { meta: "Lead", tiktok: "SubmitForm", snap: "SIGN_UP" },
+  whatsapp_click: { meta: "Contact", tiktok: "Contact", snap: "CUSTOM_EVENT_1" },
+  call_click: { meta: "Contact", tiktok: "Contact", snap: "CUSTOM_EVENT_2" },
+  email_click: { meta: "Contact", tiktok: "Contact", snap: "CUSTOM_EVENT_3" },
+};
+
+/** Send a conversion event to whichever analytics / ad tools are loaded. */
 export function track(name: string) {
   const w = window as Win;
-  try {
-    w.clarity?.("event", name);
-    w.gtag?.("event", name);
-  } catch {
-    /* analytics must never break the page */
+  const ad = AD_EVENTS[name];
+  const safe = (fn: () => void) => {
+    try {
+      fn();
+    } catch {
+      /* analytics must never break the page */
+    }
+  };
+  safe(() => w.clarity?.("event", name));
+  safe(() => w.gtag?.("event", name));
+  if (ad) {
+    safe(() => w.fbq?.("track", ad.meta, { content_name: name }));
+    safe(() => w.ttq?.track(ad.tiktok, { content_name: name }));
+    safe(() => w.snaptr?.("track", ad.snap));
   }
 }
 

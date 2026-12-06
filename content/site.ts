@@ -23,6 +23,14 @@ export const site = {
 
   /** معرّف Google Analytics 4 (يبدأ بـ G-). فارغ = معطّل. الأحداث المتتبعة: lead_submit, whatsapp_click, call_click, email_click */
   ga4Id: "" as string,
+  /** Ad-platform pixels. Leave an ID empty to skip loading that platform. */
+  pixels: {
+    meta: "1917176372981771" as string, // Meta dataset "Warrdly Technologies - tech.warrdly.com"
+    tiktok: "DCALOFBC77U7K0UGCDJ0" as string, // TikTok pixel "Warrdly Websites" (shared with warrdly.com)
+    snap: "5793817a-897b-49f5-aa74-7ce68b800a3a" as string, // Snap pixel (shared with warrdly.com)
+    linkedin: "11485241" as string, // LinkedIn Insight Tag partner ID (ad account 562501478)
+    googleAds: "" as string, // e.g. AW-123456789
+  },
 
   /** بوابة العملاء في Odoo (المشاريع والمهام والفواتير والتذاكر) */
   portalUrl: "https://warrdly.odoo.com/my",

@@ -46,13 +46,14 @@ export const privacyAr = {
         "Google Workspace: البريد الإلكتروني.",
         "Cloudflare: استضافة الموقع وإحصاءات زيارات لا تستخدم ملفات تعريف الارتباط.",
         "Microsoft Clarity: تحليل طريقة استخدام الصفحات عبر خرائط حرارية وتسجيلات مجهولة الهوية. يُخفى كل ما تكتبه في النماذج ولا يُرسل إلى Microsoft.",
+        "منصات الإعلان (Meta وTikTok وSnapchat وLinkedIn وGoogle Ads): وسوم قياس تسجّل زيارة الصفحات وإرسال نموذج التواصل والضغط على واتساب أو الاتصال، لقياس أداء إعلاناتنا وعرضها على من زار الموقع. لا نرسل إليها محتوى ما تكتبه في النموذج.",
         "WhatsApp: إذا اخترت التواصل معنا عبره.",
       ],
     },
     {
       title: "ملفات تعريف الارتباط",
       body: [
-        "يستخدم Microsoft Clarity ونظام الدردشة المباشرة ملفات تعريف ارتباط وتخزيناً محلياً في المتصفح، لربط الزيارات ببعضها ولحفظ المحادثة. يمكنك حذفها أو منعها من إعدادات متصفحك، وسيظل الموقع يعمل.",
+        "يستخدم Microsoft Clarity ونظام الدردشة المباشرة ووسوم منصات الإعلان ملفات تعريف ارتباط وتخزيناً محلياً في المتصفح، لربط الزيارات ببعضها ولحفظ المحادثة ولقياس الإعلانات. يمكنك حذفها أو منعها من إعدادات متصفحك، وسيظل الموقع يعمل.",
       ],
     },
     {
@@ -124,13 +125,14 @@ export const privacyEn: typeof privacyAr = {
         "Google Workspace: email.",
         "Cloudflare: site hosting and cookie-free visit statistics.",
         "Microsoft Clarity: analysis of how pages are used through heatmaps and anonymous recordings. Anything you type in forms is masked and not sent to Microsoft.",
+        "Advertising platforms (Meta, TikTok, Snapchat, LinkedIn, Google Ads): measurement tags that record page visits, contact-form submissions and WhatsApp or call clicks, to measure our ads and show them to people who visited the site. We do not send them what you type in the form.",
         "WhatsApp: if you choose to contact us through it.",
       ],
     },
     {
       title: "Cookies",
       body: [
-        "Microsoft Clarity and the live chat use cookies and local browser storage to link visits and keep your conversation. You can delete or block them in your browser settings and the site will still work.",
+        "Microsoft Clarity, the live chat and the advertising tags use cookies and local browser storage to link visits, keep your conversation and measure ads. You can delete or block them in your browser settings and the site will still work.",
       ],
     },
     {
