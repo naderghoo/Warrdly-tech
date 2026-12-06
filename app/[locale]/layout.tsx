@@ -56,6 +56,7 @@ function orgJsonLd(locale: "ar" | "en") {
       "@id": `${site.marketplaceUrl}/#organization`,
       name: locale === "ar" ? "وردلي" : "Warrdly",
       url: site.marketplaceUrl,
+      sameAs: ["https://www.linkedin.com/company/warrdly"],
     },
     alternateName: [site.company.legalNameAr, "Warrdly Technologies"],
     url: `${site.url}/${locale}`,
