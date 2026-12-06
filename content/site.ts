@@ -28,7 +28,10 @@ export const site = {
   portalUrl: "https://warrdly.odoo.com/my",
 
   /** روابط الحسابات الرسمية (ملف Google التجاري، لينكدإن...) لمحركات البحث */
-  sameAs: ["https://www.linkedin.com/company/warrdly-technologies"] as string[],
+  sameAs: [
+    "https://www.linkedin.com/company/warrdly-technologies",
+    "https://www.facebook.com/profile.php?id=61597481841944",
+  ] as string[],
 
   /** المحادثة المباشرة من Odoo (Live Chat). فارغ = معطّلة */
   odooLivechat: { url: "https://warrdly.odoo.com", channelId: 1 },
