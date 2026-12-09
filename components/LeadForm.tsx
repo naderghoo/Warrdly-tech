@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { Dict } from "@/content/ar";
 import { getPrivacy } from "@/content/privacy";
+import { Turnstile, TURNSTILE_SITE_KEY, type TurnstileHandle } from "./Turnstile";
 
 type Status = "idle" | "sending" | "success" | "error";
 
@@ -27,6 +28,7 @@ export function LeadForm({
   const f = dict.form;
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
+  const turnstile = useRef<TurnstileHandle>(null);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -34,6 +36,10 @@ export function LeadForm({
     const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
     if (!data.name?.trim() || !data.phone?.trim()) {
       setError(f.required);
+      return;
+    }
+    if (TURNSTILE_SITE_KEY && !data["cf-turnstile-response"]) {
+      setError(f.captcha);
       return;
     }
     setError("");
@@ -44,11 +50,22 @@ export function LeadForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...data, ...extra, locale }),
       });
-      if (!res.ok) throw new Error();
+      if (!res.ok) {
+        // Turnstile tokens are single-use: get a fresh one for the retry
+        turnstile.current?.reset();
+        const err = res.status === 429 ? f.rateLimited : res.status === 403 ? f.captcha : "";
+        if (err) {
+          setError(err);
+          setStatus("idle");
+          return;
+        }
+        throw new Error();
+      }
       form.reset();
       setStatus("success");
       window.dispatchEvent(new Event("warrdly:lead"));
     } catch {
+      turnstile.current?.reset();
       setStatus("error");
     }
   }
@@ -109,6 +126,7 @@ export function LeadForm({
       )}
       {/* honeypot */}
       <input name="website" type="text" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+      <Turnstile ref={turnstile} locale={locale} className="sm:col-span-2 empty:hidden" />
       {(error || status === "error") && (
         <p role="alert" className="text-[15px] font-medium text-[#A12A3A] sm:col-span-2">
           {error || f.error}
