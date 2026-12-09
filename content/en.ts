@@ -321,6 +321,8 @@ export const en: Dict = {
     success: "Thank you. We've received your request and an expert will contact you within one business day.",
     error: "We couldn't send your request. Please try again or reach us on WhatsApp.",
     required: "Please fill in your name and mobile number.",
+    rateLimited: "Too many requests in a short time. Please wait a minute and try again.",
+    captcha: "We couldn't verify you're not a robot. Please try again.",
   },
   footer: {
     about: "Odoo Implementation Partner in Saudi Arabia, and your technology partner for digital transformation.",
